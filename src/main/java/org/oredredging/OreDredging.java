@@ -17,8 +17,8 @@ import org.oredredging.client.render.model.ModModelLayers;
 import org.oredredging.client.render.model.ModModelLoader;
 import org.oredredging.client.render.tooltip.MinerBundleTooltipComponent;
 import org.oredredging.config.ModConfigs;
+import org.oredredging.enchantment.AttributeModifierEventHandler;
 import org.oredredging.enchantment.HeavyEnchantment;
-import org.oredredging.enchantment.IAttributeModifierEnchantment;
 import org.oredredging.item.MinerBundleItem;
 import org.oredredging.registry.ModEntities;
 import org.oredredging.registry.RegistryInit;
@@ -36,7 +36,7 @@ public class OreDredging {
 
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(HeavyEnchantment.class);
-        MinecraftForge.EVENT_BUS.register(IAttributeModifierEnchantment.class);
+        MinecraftForge.EVENT_BUS.register(AttributeModifierEventHandler.class);
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
