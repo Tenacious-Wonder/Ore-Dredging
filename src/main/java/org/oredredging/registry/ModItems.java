@@ -56,12 +56,12 @@ public class ModItems {
     public static final Item GRANITE_PEBBLE = register(ModBlocks.GRANITE_PEBBLE, ((block, settings) -> new PebbleItem(block, settings, PebbleItem.Performance.GRANITE)));
     public static final Item DEEPSLATE_PEBBLE = register(ModBlocks.DEEPSLATE_PEBBLE, ((block, settings) -> new PebbleItem(block, settings, PebbleItem.Performance.DEEPSLATE)));
 
-    // 粗金属块半砖
+    // 粗金属块台阶
     public static final Item RAW_IRON_SLAB = register(ModBlocks.RAW_IRON_SLAB);
     public static final Item RAW_COPPER_SLAB = register(ModBlocks.RAW_COPPER_SLAB);
     public static final Item RAW_GOLD_SLAB = register(ModBlocks.RAW_GOLD_SLAB);
 
-    // 金属块半砖
+    // 金属块台阶
     public static final Item IRON_SLAB = register(ModBlocks.IRON_SLAB);
     public static final Item GOLD_SLAB = register(ModBlocks.GOLD_SLAB);
     public static final Item COPPER_SLAB = register(ModBlocks.COPPER_SLAB);
@@ -121,6 +121,10 @@ public class ModItems {
 
     // 工作方块
     public static final Item THUNDER_SMELTER_PIPE = register(ModBlocks.THUNDER_SMELTER_PIPE);
+
+    // 特殊矿石
+    public static final Item NATURAL_RAW_COPPER_BLOCK = register(ModBlocks.NATURAL_RAW_COPPER_BLOCK);
+    public static final Item NATURAL_RAW_IRON_BLOCK = register(ModBlocks.NATURAL_RAW_IRON_BLOCK);
 
     private static Item register(String id) {
         return register(id, new Item(new Item.Settings()));

@@ -79,7 +79,7 @@ public class ModBlocks {
     public static final Block DEEPSLATE_PEBBLE = register("deepslate_pebble",
             new PebbleBlock(AbstractBlock.Settings.copy(STONE_PEBBLE).mapColor(MapColor.DEEPSLATE_GRAY)));
 
-    // 粗金属块半砖
+    // 粗金属块台阶
     public static final Block RAW_IRON_SLAB = register("raw_iron_slab",
             new SlabBlock(AbstractBlock.Settings.copy(Blocks.RAW_IRON_BLOCK)));
     public static final Block RAW_COPPER_SLAB = register("raw_copper_slab",
@@ -87,7 +87,7 @@ public class ModBlocks {
     public static final Block RAW_GOLD_SLAB = register("raw_gold_slab",
             new SlabBlock(AbstractBlock.Settings.copy(Blocks.RAW_GOLD_BLOCK)));
 
-    // 金属块半砖
+    // 金属块台阶
     public static final Block IRON_SLAB = register("iron_slab",
             new SlabBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)));
     public static final Block GOLD_SLAB = register("gold_slab",
@@ -135,7 +135,7 @@ public class ModBlocks {
     public static final Block THUNDER_SMELTER_PIPE = register("thunder_smelter_pipe", new ThunderSmelterPipeBlock(AbstractBlock.Settings.create()
             .nonOpaque().sounds(BlockSoundGroup.GLASS).mapColor(MapColor.RED).luminance(state -> state.get(ThunderSmelterPipeBlock.CRAFTING)? 15 : 0)));
 
-    // 特殊矿
+    // 特殊矿物
     public static final Block NATURAL_RAW_COPPER_BLOCK = register("natural_raw_copper_block", new Block(AbstractBlock.Settings.copy(Blocks.RAW_COPPER_BLOCK)));
     public static final Block NATURAL_RAW_IRON_BLOCK = register("natural_raw_iron_block", new Block(AbstractBlock.Settings.copy(Blocks.RAW_IRON_BLOCK)));
 

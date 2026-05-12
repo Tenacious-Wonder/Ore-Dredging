@@ -115,7 +115,7 @@ public abstract class AbstractFlameCrystalBlock extends Block implements Landing
     protected static boolean shouldRedStoneExplosion(World world, BlockPos pos) {
         for (Direction direction : Direction.values()) {
             BlockState state = world.getBlockState(pos.offset(direction));
-            if (state.isOf(Blocks.REDSTONE_WIRE) || state.isOf(Blocks.REDSTONE_WIRE)) {
+            if (state.isOf(Blocks.REDSTONE_WIRE) || state.isOf(Blocks.REDSTONE_BLOCK)) {
                 return true;
             }
         }

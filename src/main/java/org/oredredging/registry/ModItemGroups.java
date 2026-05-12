@@ -124,6 +124,10 @@ public class ModItemGroups {
                             entries.add(ModItems.QUARTZ_GLASS);
                             entries.add(ModItems.QUARTZ_GLASS_PANES);
 
+                            // 特殊矿石
+                            entries.add(ModItems.NATURAL_RAW_COPPER_BLOCK);
+                            entries.add(ModItems.NATURAL_RAW_IRON_BLOCK);
+
                             // 工作方块
                             entries.add(ModItems.THUNDER_SMELTER_PIPE);
                         }))
