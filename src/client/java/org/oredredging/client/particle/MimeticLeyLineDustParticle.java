@@ -11,8 +11,8 @@ import net.minecraft.util.math.random.Random;
 
 @Environment(EnvType.CLIENT)
 public class MimeticLeyLineDustParticle extends SpriteBillboardParticle {
-    private static final int SUBDIVISIONS = 8;        // 16x16 纹理分为 8x8 个区域 = 2x2 像素/区域
-    private static final float PIXEL_SIZE = 16.0F / SUBDIVISIONS;  // = 2.0F
+    private static final int SUBDIVISIONS = 8;
+    private static final float PIXEL_SIZE = 16.0F / SUBDIVISIONS;
     private final int uIndex;
     private final int vIndex;
 

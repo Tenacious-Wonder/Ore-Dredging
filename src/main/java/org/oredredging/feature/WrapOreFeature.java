@@ -31,7 +31,6 @@ public class WrapOreFeature extends Feature<WrapOreFeatureConfig> {
         int maxY = minY + (size + 2);
         int maxZ = minZ + (size + 2);
 
-        // 检查所有将要被放置方块的位置是否均可替换
         for (int x = minX; x <= maxX; x++) {
             for (int y = minY; y <= maxY; y++) {
                 for (int z = minZ; z <= maxZ; z++) {

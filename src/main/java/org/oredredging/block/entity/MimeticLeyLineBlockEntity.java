@@ -22,7 +22,7 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import org.oredredging.OreDredging;
 import org.oredredging.block.MimeticLeyLineBlock;
-import org.oredredging.config.LootPoolConfig;
+import org.oredredging.config.LootPoolData;
 import org.oredredging.config.ModConfigs;
 import org.oredredging.config.framework.ConfigManager;
 import org.oredredging.entity.MimeticLeyLineFallingEntity;
@@ -56,8 +56,8 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
 
     private long progress;
     private long lastWorldTime;
-    private LootPoolConfig.PoolEntry primaryEntry;
-    private final List<LootPoolConfig.PoolEntry> additionalEntries = new ArrayList<>();
+    private LootPoolData.PoolEntry primaryEntry;
+    private final List<LootPoolData.PoolEntry> additionalEntries = new ArrayList<>();
     private boolean hasErupted;
     protected int buddingParticleTime;
     private State state = State.DORMANT;
@@ -249,7 +249,7 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
     // ================== 声音与粒子 ==================
     private static void playSound(World world, MimeticLeyLineBlockEntity entity, BlockPos pos) {
         if (world.isClient()) return;
-        LootPoolConfig.PoolEntry entry = entity.primaryEntry;
+        LootPoolData.PoolEntry entry = entity.primaryEntry;
         if (entry == null) return;
 
         long cost = entry.cost();
@@ -358,10 +358,10 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
     private void startNewCycle() {
         if (primaryEntry != null) return;
 
-        List<LootPoolConfig.PoolEntry> selected = selectEntries(3);
+        List<LootPoolData.PoolEntry> selected = selectEntries(3);
         if (selected.isEmpty()) {
             OreDredging.LOGGER.warn("MimeticLeyLine at {}: Fallback entry", pos);
-            primaryEntry = new LootPoolConfig.PoolEntry(new ItemStack(Items.STONE), 1.0f, 200);
+            primaryEntry = new LootPoolData.PoolEntry(new ItemStack(Items.STONE), 1.0f, 200);
             additionalEntries.clear();
         } else {
             primaryEntry = selected.stream()
@@ -389,23 +389,23 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
     }
 
     // ================== 抽奖逻辑 ==================
-    private List<LootPoolConfig.PoolEntry> selectEntries(int count) {
-        LootPoolConfig config = ConfigManager.get(ModConfigs.LOOT_POOL_CONFIG);
-        List<LootPoolConfig.PoolEntry> allEntries = (config != null) ? config.entries() : null;
+    private List<LootPoolData.PoolEntry> selectEntries(int count) {
+        LootPoolData config = ConfigManager.get(ModConfigs.LOOT_POOL_CONFIG);
+        List<LootPoolData.PoolEntry> allEntries = (config != null) ? config.entries() : null;
         if (allEntries == null || allEntries.isEmpty()) {
             OreDredging.LOGGER.warn("MimeticLeyLine at {}: No loot pool", pos);
             return List.of();
         }
 
-        List<LootPoolConfig.PoolEntry> result = new ArrayList<>();
-        Set<LootPoolConfig.PoolEntry> selectedSet = new HashSet<>();
+        List<LootPoolData.PoolEntry> result = new ArrayList<>();
+        Set<LootPoolData.PoolEntry> selectedSet = new HashSet<>();
 
         for (int attempt = 0; attempt < MAX_MULTI_SELECT_ATTEMPTS && result.size() < count; attempt++) {
             result.clear();
             selectedSet.clear();
             boolean success = true;
             for (int i = 0; i < count; i++) {
-                LootPoolConfig.PoolEntry entry = selectSingleEntryExcluding(allEntries, selectedSet);
+                LootPoolData.PoolEntry entry = selectSingleEntryExcluding(allEntries, selectedSet);
                 if (entry == null) { success = false; break; }
                 result.add(entry);
                 selectedSet.add(entry);
@@ -417,31 +417,31 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
         OreDredging.LOGGER.warn("MimeticLeyLine at {}: Falling back to duplicate entries", pos);
         result.clear();
         while (result.size() < count) {
-            LootPoolConfig.PoolEntry entry = selectSingleEntry(allEntries);
+            LootPoolData.PoolEntry entry = selectSingleEntry(allEntries);
             if (entry != null) result.add(entry);
             else break;
         }
         return result;
     }
 
-    private LootPoolConfig.PoolEntry selectSingleEntryExcluding(List<LootPoolConfig.PoolEntry> entries, Set<LootPoolConfig.PoolEntry> excluded) {
+    private LootPoolData.PoolEntry selectSingleEntryExcluding(List<LootPoolData.PoolEntry> entries, Set<LootPoolData.PoolEntry> excluded) {
         if (entries.isEmpty()) return null;
         for (int i = 0; i < MAX_SELECT_ATTEMPTS; i++) {
-            LootPoolConfig.PoolEntry candidate = entries.get(RandomUtil.nextInt(entries.size()));
+            LootPoolData.PoolEntry candidate = entries.get(RandomUtil.nextInt(entries.size()));
             if (!excluded.contains(candidate) && RandomUtil.randomBoolean(candidate.probability())) {
                 return candidate;
             }
         }
-        for (LootPoolConfig.PoolEntry entry : entries) {
+        for (LootPoolData.PoolEntry entry : entries) {
             if (!excluded.contains(entry)) return entry;
         }
         return null;
     }
 
-    private LootPoolConfig.PoolEntry selectSingleEntry(List<LootPoolConfig.PoolEntry> entries) {
+    private LootPoolData.PoolEntry selectSingleEntry(List<LootPoolData.PoolEntry> entries) {
         if (entries.isEmpty()) return null;
         for (int i = 0; i < MAX_SELECT_ATTEMPTS; i++) {
-            LootPoolConfig.PoolEntry candidate = entries.get(RandomUtil.nextInt(entries.size()));
+            LootPoolData.PoolEntry candidate = entries.get(RandomUtil.nextInt(entries.size()));
             if (RandomUtil.randomBoolean(candidate.probability())) return candidate;
         }
         return entries.get(0);
@@ -451,12 +451,12 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
     private void spawnItems() {
         if (world == null || world.isClient) return;
         spawnItem(primaryEntry);
-        for (LootPoolConfig.PoolEntry entry : additionalEntries) {
+        for (LootPoolData.PoolEntry entry : additionalEntries) {
             spawnItem(entry);
         }
     }
 
-    private void spawnItem(LootPoolConfig.PoolEntry entry) {
+    private void spawnItem(LootPoolData.PoolEntry entry) {
         if (entry == null) return;
         ItemStack stack = entry.item().copy();
         Vec3d center = Vec3d.ofCenter(pos);
@@ -509,7 +509,7 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
 
         if (primaryEntry != null) nbt.put("PrimaryEntry", entryToNbt(primaryEntry));
         NbtList additionalList = new NbtList();
-        for (LootPoolConfig.PoolEntry entry : additionalEntries) {
+        for (LootPoolData.PoolEntry entry : additionalEntries) {
             additionalList.add(entryToNbt(entry));
         }
         nbt.put("AdditionalEntries", additionalList);
@@ -533,7 +533,7 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
         }
     }
 
-    private NbtCompound entryToNbt(LootPoolConfig.PoolEntry entry) {
+    private NbtCompound entryToNbt(LootPoolData.PoolEntry entry) {
         NbtCompound nbt = new NbtCompound();
         nbt.put("Item", entry.item().writeNbt(new NbtCompound()));
         nbt.putFloat("Probability", entry.probability());
@@ -541,8 +541,8 @@ public class MimeticLeyLineBlockEntity extends BlockEntity {
         return nbt;
     }
 
-    private LootPoolConfig.PoolEntry entryFromNbt(NbtCompound nbt) {
-        return new LootPoolConfig.PoolEntry(
+    private LootPoolData.PoolEntry entryFromNbt(NbtCompound nbt) {
+        return new LootPoolData.PoolEntry(
                 ItemStack.fromNbt(nbt.getCompound("Item")),
                 nbt.getFloat("Probability"),
                 nbt.getInt("Cost")

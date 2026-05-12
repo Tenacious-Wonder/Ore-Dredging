@@ -32,11 +32,11 @@ public final class ModConfigs {
             null
     );
 
-    public static final ConfigType<LootPoolConfig> LOOT_POOL_CONFIG = ConfigType.of(
+    public static final ConfigType<LootPoolData> LOOT_POOL_CONFIG = ConfigType.of(
             "LootPool",
-            LootPoolConfig.CODEC,
-            LootPoolConfig.DEFAULT,
-            null
+            LootPoolData.CODEC,
+            LootPoolData.DEFAULT,
+            LootPoolData.migrator()
     );
 
     public static void registerAll() {

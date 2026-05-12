@@ -118,7 +118,7 @@
           "type": "ore_dredging:probability_item",
           "name": "minecraft:diamond",
           "quality": 2,
-          "probability": 40,
+          "probability": 20,
           "functions": [
             {
               "function": "ore_dredging:crushed_drop"
