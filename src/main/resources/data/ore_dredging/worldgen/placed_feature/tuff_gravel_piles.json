@@ -23,7 +23,7 @@
         }
       ],
       "include_top_y": true,
-      "min_y": 0
+      "min_y": -64
     },
     {
       "type": "minecraft:rarity_filter",
