@@ -33,20 +33,20 @@ public class OreDredging {
     public OreDredging() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         RegistryInit.init(modEventBus);
+        modEventBus.addListener(OreDredging::init);
 
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(HeavyEnchantment.class);
         MinecraftForge.EVENT_BUS.register(AttributeModifierEventHandler.class);
     }
 
+    public static void init(FMLCommonSetupEvent event) {
+        ModConfigs.registerAll();
+        LOGGER.info("TW`s Ore Dredging is initializing!");
+    }
+
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
-
-        @SubscribeEvent
-        public static void init(FMLCommonSetupEvent event) {
-            ModConfigs.registerAll();
-            LOGGER.info("TW`s Ore Dredging is initializing!");
-        }
 
         @SubscribeEvent
         public static void registerModelLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
